@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Task Manager Pro</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="app-layout">
+            <!-- Side navigation panel -->
+            <aside class="sidebar" aria-label="Primary Navigation">
+                <nav class="sidebar-nav">
+                    <button
+                        class="nav-btn active"
+                        type="button"
+                        aria-label="Board"
+                        title="Board"
+                    >
+                        📋
+                    </button>
+                </nav>
+            </aside>
+
+            <div class="main-wrapper">
+                <!-- Search, theme, notifications and profile controls -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button
+                            class="icon-btn sidebar-toggle"
+                            type="button"
+                            aria-label="Toggle sidebar"
+                        >
+                            ☰
+                        </button>
+                        <h1 class="app-title">Task Manager Pro</h1>
+                    </div>
+
+                    <div class="topbar-center">
+                        <div class="search-box">
+                            <span class="search-icon" aria-hidden="true">🔍</span>
+                            <input
+                                type="search"
+                                class="search-input"
+                                placeholder="Search..."
+                                aria-label="Search tasks"
+                            />
+                            <kbd class="shortcut-hint">Ctrl + K</kbd>
+                        </div>
+                    </div>
+
+                    <div class="topbar-right">
+                        <button
+                            type="button"
+                            class="icon-btn theme-btn"
+                            aria-label="Toggle theme"
+                        >
+                            🌙
+                        </button>
+                        <button
+                            type="button"
+                            class="icon-btn notifications-btn"
+                            aria-label="Notifications"
+                        >
+                            🔔
+                        </button>
+
+                        <!-- Notification panel populated by JavaScript -->
+                        <div class="notifications-panel hidden">
+
+                            <div class="notifications-header">
+                                <h3 class="notification-title">Notifications</h3>
+                                <button type="button" class="icon-btn notification-close-btn" aria-label="Close notifications panel" title="Close">
+                                    ✕
+                                </button>
+                            </div>
+
+                            <div class="notification-list"></div>
+                        </div>
+
+                        <div class="user-profile">
+                            <span class="user-name">Sarkhan Gulmammadli</span>
+                            <span class="user-avatar">SG</span>
+                            <button
+                                type="button"
+                                class="icon-btn profile-menu-btn"
+                                aria-label="Account menu"
+                            >
+                                ⌄
+                            </button>
+
+                            <!-- Profile information editor -->
+                            <div class="profile-panel hidden">
+                                <div class="profile-header">
+                                    <span class="profile-avatar">SG</span>
+                                    <span class="profile-name">Sarkhan Gulmammadli</span>
+                                </div>
+
+                                <input type="text" class="profile-name-input" placeholder="Enter full name..." aria-label="Full name">
+
+                                <div class="profile-buttons">
+                                    <button type="button" class="profile-save-btn">Save</button>
+                                    <button type="button" class="clear-tasks-btn">Clear All Tasks</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Filters, task creation and sorting -->
+                <section class="board-toolbar" aria-label="Board actions">
+                    <div class="toolbar-left">
+                        <button
+                            type="button"
+                            class="btn btn-secondary filter-btn"
+                        >
+                            <span>Filter</span>
+                        </button>
+
+                        <div class="filter-panel hidden">
+                            <div class="filter-header">
+                                <h3 class="filter-title">Filters</h3>
+                                <button type="button" class="icon-btn filter-close-btn" aria-label="Close filter panel" title="Close">
+                                    ✕
+                                </button>
+                            </div>
+
+                            <div class="filter-body">
+                                <div class="filter-group">
+                                    <label for="filter-priority">Priority</label>
+                                    <select name="priority" id="filter-priority">
+                                        <option value="all">All</option>
+                                        <option value="low">Low</option>
+                                        <option value="normal">Normal</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                </div>
+
+                                <div class="filter-group">
+                                    <label for="filter-status">Status</label>
+                                    <select name="status" id="filter-status">
+                                        <option value="all">All</option>
+                                        <option value="todo">To Do</option>
+                                        <option value="in-progress">In Progress</option>
+                                        <option value="done">Done</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="filter-footer">
+                                <button type="button" class="btn btn-secondary filter-reset-btn">
+                                    Reset
+                                </button>
+                                <button type="button" class="btn btn-primary filter-apply-btn">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary add-new-btn"
+                        >
+                            <span>+ Add New</span>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <label for="task-sort" class="sort-label">Sort:</label>
+                        <select id="task-sort" class="sort-select" aria-label="Sort tasks">
+                            <option value="default">Default</option>
+                            <option value="priority">Priority</option>
+                            <option value="deadline">Deadline</option>
+                            <option value="title">Title (A–Z)</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Statistics for all tasks -->
+                <section class="stats-section" aria-label="Task statistics">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-value" data-stat="total">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">To Do</span>
+                        <span class="stat-value" data-stat="todo">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">In Progress</span>
+                        <span class="stat-value" data-stat="in-progress">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Done</span>
+                        <span class="stat-value" data-stat="done">0</span>
+                    </div>
+                </section>
+
+                <!-- Kanban board with three task statuses -->
+                <main class="board-container">
+                    <section class="kanban-column" data-status="todo" aria-labelledby="col-todo-title">
+                        <div class="column-header">
+                            <h2 id="col-todo-title" class="column-title">
+                                To Do <span class="task-count" data-count="todo">0</span>
+                            </h2>
+                        </div>
+                        <div class="task-list" data-task-list="todo"></div>
+                        <button type="button" class="add-task-inline-btn" data-column="todo">
+                            + Add a task
+                        </button>
+                    </section>
+
+                    <section class="kanban-column" data-status="in-progress" aria-labelledby="col-progress-title">
+                        <div class="column-header">
+                            <h2 id="col-progress-title" class="column-title">
+                                In Progress <span class="task-count" data-count="in-progress">0</span>
+                            </h2>
+                        </div>
+                        <div class="task-list" data-task-list="in-progress"></div>
+                        <button type="button" class="add-task-inline-btn" data-column="in-progress">
+                            + Add a task
+                        </button>
+                    </section>
+
+                    <section class="kanban-column" data-status="done" aria-labelledby="col-done-title">
+                        <div class="column-header">
+                            <h2 id="col-done-title" class="column-title">
+                                Done <span class="task-count" data-count="done">0</span>
+                            </h2>
+                        </div>
+                        <div class="task-list" data-task-list="done"></div>
+                        <button type="button" class="add-task-inline-btn" data-column="done">
+                            + Add a task
+                        </button>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+
+        <!-- Modal for creating and editing tasks -->
+        <div class="modal-backdrop hidden" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h2 id="modal-title" class="modal-title">Add Task</h2>
+                    <button type="button" class="icon-btn modal-close-btn" aria-label="Close modal">✕</button>
+                </div>
+
+                <form id="task-form" class="modal-form">
+                    <input type="hidden" id="task-id-input" name="id" />
+
+                    <div class="form-group">
+                        <label for="task-title-input">Task Title</label>
+                        <input
+                            type="text"
+                            id="task-title-input"
+                            name="title"
+                            placeholder="Enter task title..."
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-desc-input">Description</label>
+                        <textarea
+                            id="task-desc-input"
+                            name="description"
+                            rows="3"
+                            placeholder="Add details or notes..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-priority-select">Priority</label>
+                            <select id="task-priority-select" name="priority">
+                                <option value="low">Low</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-deadline-input">Deadline</label>
+                            <input type="date" id="task-deadline-input" name="deadline" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-status-select">Status</label>
+                        <select id="task-status-select" name="status">
+                            <option value="todo">To Do</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary cancel-modal-btn">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary save-task-btn">
+                            Save Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="TaskManagerPro.js"></script>
+    </body>
+</html>

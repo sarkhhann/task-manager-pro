@@ -2,6 +2,10 @@
 
 A responsive task management application built with HTML, CSS, and Vanilla JavaScript. Organize, manage, and track tasks using an interactive Kanban board.
 
+## Live Demo
+
+[View Live Demo](https://sarkhhann.github.io/task-manager-pro/)
+
 ## Screenshot
 
 ![Task Manager Pro Dashboard](screenshots/dashboard.png)
@@ -34,13 +38,13 @@ A responsive task management application built with HTML, CSS, and Vanilla JavaS
 
 ## Project Structure
 
-```text
 Task Manager Pro/
+├── screenshots/
+│   └── dashboard.png
 ├── index.html
+├── README.md
 ├── style.css
-├── TaskManagerPro.js
-└── README.md
-```
+└── TaskManagerPro.js
 
 ## Getting Started
 
